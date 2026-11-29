@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Period Tracker",
+    "slug": "period-tracker",
+    "scheme": "periodtracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#fff1f2",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.periodtracker.app",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Unlock Period Tracker with Face ID to keep your health data private."
+      }
+    },
+    "android": {
+      "package": "com.periodtracker.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#fb7185"
+      },
+      "allowBackup": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Unlock Period Tracker with Face ID to keep your health data private."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#fff1f2"
+        }
+      ]
+    ]
+  }
+}
