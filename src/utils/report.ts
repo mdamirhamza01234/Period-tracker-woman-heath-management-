@@ -1,16 +1,11 @@
-import * as Print from 'expo-print';
-import * as Sharing from 'expo-sharing';
 import type { CycleRecord, CycleStats, DailyLog } from '../types';
 import { summarizeCycle } from './cycle';
+import { printAndShareReport } from './printReport';
+import { ReportFailure } from './reportError';
 import { buildReportHtml } from './reportHtml';
 
-export type ReportError = 'empty' | 'unavailable';
-
-export class ReportFailure extends Error {
-  constructor(public code: ReportError) {
-    super(code);
-  }
-}
+export { ReportFailure };
+export type { ReportError } from './reportError';
 
 interface ExportArgs {
   cycles: CycleRecord[];
@@ -23,20 +18,10 @@ interface ExportArgs {
   withLockSuspended: <T>(task: () => Promise<T>) => Promise<T>;
 }
 
-/** Builds a PDF of the last `count` cycles and opens the share sheet. */
+/** Builds the doctor report for the last `count` cycles and hands it to the platform (PDF share sheet / print dialog). */
 export async function exportDoctorReport({ cycles, logs, stats, today, count, withLockSuspended }: ExportArgs): Promise<void> {
   if (cycles.length === 0) throw new ReportFailure('empty');
-  if (!(await Sharing.isAvailableAsync())) throw new ReportFailure('unavailable');
-
   const recent = cycles.slice(-count).map((c) => summarizeCycle(c, logs, today));
   const html = buildReportHtml({ cycles: recent, stats, generatedOn: today });
-
-  const { uri } = await Print.printToFileAsync({ html });
-  await withLockSuspended(() =>
-    Sharing.shareAsync(uri, {
-      mimeType: 'application/pdf',
-      UTI: 'com.adobe.pdf',
-      dialogTitle: 'Period Tracker – cycle summary',
-    }),
-  );
+  await printAndShareReport(html, withLockSuspended);
 }

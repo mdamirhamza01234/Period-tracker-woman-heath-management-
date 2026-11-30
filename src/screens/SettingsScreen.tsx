@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Alert, Switch, Text, View } from 'react-native';
+import { Switch, Text, View } from 'react-native';
+import { Alert } from '../utils/dialog';
 import Constants from 'expo-constants';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../components/Button';

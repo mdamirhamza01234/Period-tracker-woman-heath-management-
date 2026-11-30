@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
-import { Alert, Switch, Text, View } from 'react-native';
+import { Switch, Text, View } from 'react-native';
+import { Alert } from '../utils/dialog';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Chip';

@@ -43,6 +43,17 @@
           "backgroundColor": "#fff1f2"
         }
       ]
-    ]
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "Period Tracker",
+      "shortName": "Period Tracker",
+      "backgroundColor": "#fff1f2",
+      "themeColor": "#fb7185"
+    },
+    "experiments": {
+      "baseUrl": "/Period-tracker-woman-heath-management-"
+    }
   }
 }

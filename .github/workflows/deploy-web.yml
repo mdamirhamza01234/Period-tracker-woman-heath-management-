@@ -1,0 +1,60 @@
+name: Deploy web app to GitHub Pages
+
+# Runs on every push to main, or manually from the Actions tab.
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Add web dependencies and align Expo versions
+        run: |
+          npx expo install react-dom react-native-web @expo/metro-runtime
+          npx expo install --fix
+          echo "--- resolved web dependency versions ---"
+          node -e "const d=require('./package.json').dependencies;for(const k of ['react','react-dom','react-native','react-native-web','@expo/metro-runtime'])console.log(k,d[k])"
+
+      - name: Export web build
+        run: npx expo export --platform web
+
+      - name: Prepare for GitHub Pages
+        run: |
+          cp dist/index.html dist/404.html   # deep links / refresh on sub-pages
+          touch dist/.nojekyll               # serve the _expo folder
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

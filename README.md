@@ -56,6 +56,15 @@ Before publishing, change `ios.bundleIdentifier` and `android.package` in `app.j
 | `npm run check:i18n` | Verifies all 6 languages have the same keys, array lengths and `{{placeholders}}`, and that every `t('key')` in the code exists |
 | `npm run typecheck` | `tsc --noEmit` |
 
+## 🌐 Web app (GitHub Pages)
+
+The same code also runs in the browser: **https://mdamirhamza01234.github.io/Period-tracker-woman-heath-management-/**
+
+- Deployed automatically by `.github/workflows/deploy-web.yml` on every push to `main`.
+- **One-time setup:** repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- Locally: `npx expo install react-dom react-native-web @expo/metro-runtime`, then `npm run web`.
+- Differences from the phone app: data is kept in the browser's `localStorage` (not SQLite) and is tied to that browser; there is no fingerprint/face unlock, and the PIN is stored in `localStorage` (weaker than the phone keystore); the doctor report opens the print dialog — choose **Save as PDF**.
+
 ## Project structure
 
 ```

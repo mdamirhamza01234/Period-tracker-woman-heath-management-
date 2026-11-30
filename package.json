@@ -9,7 +9,9 @@
     "ios": "expo start --ios",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "check:i18n": "node --import tsx scripts/check-i18n.ts"
+    "check:i18n": "node --import tsx scripts/check-i18n.ts",
+    "web": "expo start --web",
+    "export:web": "expo export --platform web"
   },
   "dependencies": {
     "expo": "~57.0.22",
