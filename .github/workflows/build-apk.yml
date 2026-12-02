@@ -1,13 +1,28 @@
 name: Build Android APK
 
-# Run it from the "Actions" tab → "Build Android APK" → "Run workflow".
+# Every push to main (and the manual "Run workflow" button) builds a signed APK and publishes it to
+# the "latest" GitHub Release. The app checks that release on launch and shows an update popup.
 on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'public/**', '.github/workflows/deploy-web.yml']
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      # Grows with every run, so each APK installs over the previous one as an update.
+      APP_VERSION_CODE: ${{ github.run_number }}
+      APP_VERSION_NAME: 1.${{ github.run_number }}
+      PT_KEYSTORE: ${{ github.workspace }}/keystore/period-tracker.jks
+      PT_STORE_PASSWORD: periodtracker123
+      PT_KEY_ALIAS: periodtracker
+      PT_KEY_PASSWORD: periodtracker123
     steps:
       - uses: actions/checkout@v4
 
@@ -29,11 +44,30 @@ jobs:
       - name: Generate native Android project
         run: npx expo prebuild --platform android --no-install
 
+      - name: Check signing was applied
+        run: grep -q PT_KEYSTORE android/app/build.gradle
+
       - name: Build release APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon
 
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk Period-Tracker.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: period-tracker-apk
-          path: android/app/build/outputs/apk/release/*.apk
+          path: Period-Tracker.apk
+
+      - name: Publish to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Period Tracker (latest build)
+          body: |
+            Download Period-Tracker.apk and install it. Installed apps update themselves via an in-app popup.
+
+            versionCode: ${{ github.run_number }}
+            versionName: 1.${{ github.run_number }}
+          files: Period-Tracker.apk
+          make_latest: true

@@ -301,6 +301,19 @@ export const en = {
     delete: 'Delete digit',
     error: 'Could not update the PIN. Please try again.',
   },
+  update: {
+    title: 'Update available',
+    body: 'Version {{version}} is ready. Tap Update — your data stays safe on this phone.',
+    install: 'Update now',
+    later: 'Later',
+    downloading: 'Downloading…',
+    failed: 'Could not download the update. Check your internet and try again.',
+    openLink: 'Open download link',
+    check: 'Check for updates',
+    checking: 'Checking…',
+    upToDate: 'You have the latest version.',
+    checkFailed: 'Could not check for updates. Please try again later.',
+  },
 } as const;
 
 type Widen<T> = T extends string

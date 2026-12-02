@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ErrorBoundary, FatalError } from '../src/components/ErrorBoundary';
 import { AppProviders, useCycle, useSecurity, useSettings } from '../src/context';
 import { LockScreen } from '../src/screens/LockScreen';
+import { UpdatePrompt } from '../src/components/UpdatePrompt';
 
 function Gate() {
   const { loading: settingsLoading, error: settingsError, reload: reloadSettings } = useSettings();
@@ -41,7 +42,9 @@ function Gate() {
         <View className="absolute inset-0">
           <LockScreen />
         </View>
-      ) : null}
+      ) : (
+        <UpdatePrompt />
+      )}
     </View>
   );
 }

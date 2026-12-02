@@ -10,11 +10,13 @@ import { LanguagePicker } from '../components/LanguagePicker';
 import { NumberStepper } from '../components/NumberStepper';
 import { PinFlowModal, type PinFlowMode } from '../components/PinFlowModal';
 import { Screen } from '../components/Screen';
+import { UpdateModal } from '../components/UpdateModal';
 import { COLORS } from '../constants/options';
 import { useCycle, useSecurity, useSettings } from '../context';
 import { CYCLE_LENGTH_RANGE, PERIOD_LENGTH_RANGE } from '../db/repository';
 import { ReportFailure, exportDoctorReport } from '../utils/report';
 import { authenticateWithBiometrics } from '../utils/security';
+import { fetchLatestUpdate, updatesSupported, type UpdateInfo } from '../utils/updater';
 
 const SWITCH_TRACK = { false: '#e7e5e4', true: '#fda4af' } as const;
 
@@ -27,6 +29,21 @@ export function SettingsScreen() {
   const [pinMode, setPinMode] = useState<PinFlowMode | null>(null);
   const [exportCount, setExportCount] = useState<3 | 6>(3);
   const [exporting, setExporting] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [update, setUpdate] = useState<UpdateInfo | null>(null);
+
+  const checkForUpdates = async () => {
+    setChecking(true);
+    try {
+      const info = await fetchLatestUpdate();
+      if (info) setUpdate(info);
+      else Alert.alert(t('update.check'), t('update.upToDate'));
+    } catch {
+      Alert.alert(t('update.check'), t('update.checkFailed'));
+    } finally {
+      setChecking(false);
+    }
+  };
 
   const fail = (message: string) => Alert.alert(t('common.error'), message);
 
@@ -176,7 +193,17 @@ export function SettingsScreen() {
         <SectionTitle>ℹ️ {t('settings.about')}</SectionTitle>
         <Text className="text-sm leading-5 text-stone-600">{t('settings.aboutBody')}</Text>
         <Text className="mt-3 text-xs text-stone-400">{t('settings.version', { version })}</Text>
+        {updatesSupported ? (
+          <Button
+            title={checking ? t('update.checking') : t('update.check')}
+            variant="secondary"
+            className="mt-3"
+            loading={checking}
+            onPress={() => void checkForUpdates()}
+          />
+        ) : null}
       </Card>
+      <UpdateModal info={update} onClose={() => setUpdate(null)} />
 
       <PinFlowModal mode={pinMode} onClose={() => setPinMode(null)} onDone={onPinDone} />
     </Screen>
