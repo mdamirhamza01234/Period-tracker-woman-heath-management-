@@ -63,6 +63,8 @@ The same code also runs in the browser: **https://mdamirhamza01234.github.io/Per
 - Deployed automatically by `.github/workflows/deploy-web.yml` on every push to `main`.
 - **One-time setup:** repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 - Locally: `npx expo install react-dom react-native-web @expo/metro-runtime`, then `npm run web`.
+- **Installable PWA:** open the link in Chrome → menu → **Install app** / **Add to Home screen**. It then opens full-screen like a normal app, with its own icon, and works offline.
+- **Updates need no reinstall:** every push to `main` redeploys. The app checks for a new version each time it is opened or brought back to the front, and switches to it automatically (sometimes after closing and opening it once more). `scripts/pwa-postbuild.js` generates the service worker with a new cache name for every build.
 - Differences from the phone app: data is kept in the browser's `localStorage` (not SQLite) and is tied to that browser; there is no fingerprint/face unlock, and the PIN is stored in `localStorage` (weaker than the phone keystore); the doctor report opens the print dialog — choose **Save as PDF**.
 
 ## Project structure

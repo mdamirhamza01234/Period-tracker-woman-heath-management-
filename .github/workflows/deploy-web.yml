@@ -40,6 +40,9 @@ jobs:
       - name: Export web build
         run: npx expo export --platform web
 
+      - name: Make it an installable, auto-updating PWA
+        run: node scripts/pwa-postbuild.js dist
+
       - name: Prepare for GitHub Pages
         run: |
           cp dist/index.html dist/404.html   # deep links / refresh on sub-pages
