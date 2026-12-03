@@ -13,7 +13,7 @@ export interface ExtrasData {
 
 export const EMPTY_EXTRAS: ExtrasData = { dueDate: null, stripTests: [], hotFlashes: [], symptoms: {} };
 
-const KEY = 'extras';
+export const EXTRAS_KEY = 'extras';
 const SLOTS = ['morning', 'afternoon', 'evening', 'night'];
 
 /** Defensive parse: stored JSON may be old, partial or hand-edited. */

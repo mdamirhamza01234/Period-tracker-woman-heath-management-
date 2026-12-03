@@ -36,7 +36,7 @@ export function FatalError({ message, onRetry }: { message?: string; onRetry: ()
       <Text className="text-5xl mb-4">🌸</Text>
       <Text className="text-xl font-bold text-stone-800 text-center">{i18n.t('common.error')}</Text>
       <Text className="mt-2 text-center text-base text-stone-500">{i18n.t('common.errorBody')}</Text>
-      {__DEV__ && message ? <Text className="mt-3 text-center text-xs text-stone-400">{message}</Text> : null}
+      {message ? <Text className="mt-3 text-center text-xs text-stone-400">{message}</Text> : null}
       <Button title={i18n.t('common.retry')} onPress={onRetry} className="mt-6 self-stretch" />
     </View>
   );

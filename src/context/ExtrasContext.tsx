@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { loadKV, saveKV } from '../db/repository';
 import type { HotFlash, StripResult } from '../utils/lifeStage';
-import { EMPTY_EXTRAS, parseExtras, type ExtrasData } from './extrasParse';
+import { EMPTY_EXTRAS, EXTRAS_KEY, parseExtras, type ExtrasData } from './extrasParse';
 import { useSettings } from './SettingsContext';
 
 export { EMPTY_EXTRAS, parseExtras, type ExtrasData };
@@ -27,12 +27,12 @@ export function ExtrasProvider({ children }: { children: React.ReactNode }) {
   const commit = useCallback((next: ExtrasData) => {
     latest.current = next;
     setExtras(next);
-    saveKV(KEY, JSON.stringify(next)).catch(() => {});
+    saveKV(EXTRAS_KEY, JSON.stringify(next)).catch(() => {});
   }, []);
 
   useEffect(() => {
     let alive = true;
-    loadKV(KEY)
+    loadKV(EXTRAS_KEY)
       .then((raw) => {
         if (!alive) return;
         loaded.current = true;

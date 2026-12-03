@@ -47,22 +47,24 @@ function Gate() {
         <View className="absolute inset-0">
           <LockScreen />
         </View>
-      ) : (
-        <UpdatePrompt />
-      )}
+      ) : null}
     </View>
   );
 }
 
 export default function RootLayout() {
   return (
-    <ErrorBoundary>
-      <SafeAreaProvider>
-        <StatusBar style="dark" />
-        <AppProviders>
-          <Gate />
-        </AppProviders>
-      </SafeAreaProvider>
-    </ErrorBoundary>
+    <>
+      <ErrorBoundary>
+        <SafeAreaProvider>
+          <StatusBar style="dark" />
+          <AppProviders>
+            <Gate />
+          </AppProviders>
+        </SafeAreaProvider>
+      </ErrorBoundary>
+      {/* Outside the boundary on purpose: if a bad build crashes the UI, the update popup can still fix it. */}
+      <UpdatePrompt />
+    </>
   );
 }
