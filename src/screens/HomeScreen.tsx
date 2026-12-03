@@ -7,10 +7,11 @@ import { Badge } from '../components/Chip';
 import { Button } from '../components/Button';
 import { Card, SectionTitle } from '../components/Card';
 import { LogSummary } from '../components/LogSummary';
+import { ModeHomeWidget } from '../components/ModeHomeWidget';
 import { ProgressRing, type RingSegment } from '../components/ProgressRing';
 import { Screen } from '../components/Screen';
 import { COLORS } from '../constants/options';
-import { useCycle } from '../context';
+import { useCycle, useMode } from '../context';
 import { useDateFormat } from '../localization/format';
 import type { Phase } from '../types';
 import { addDays, diffDays } from '../utils/dates';
@@ -30,6 +31,7 @@ export function HomeScreen() {
   const router = useRouter();
   const { short, long } = useDateFormat();
   const { today, prediction, stats, logsByDate, saveLog } = useCycle();
+  const { mode } = useMode();
 
   const todayLog = logsByDate.get(today);
 
@@ -93,13 +95,15 @@ export function HomeScreen() {
   };
 
   return (
-    <Screen>
+    <Screen menu>
       <View className="mb-4">
         <Text className="text-2xl font-bold text-stone-800">{t('home.greeting')}</Text>
         <Text className="text-base text-stone-500">{long(today)}</Text>
       </View>
 
-      {prediction ? (
+      <ModeHomeWidget />
+
+      {mode === 'pregnancy' ? null : prediction ? (
         <Card className="items-center py-6">
           <ProgressRing
             size={264}
@@ -177,7 +181,7 @@ export function HomeScreen() {
         </View>
       </Card>
 
-      {tip ? (
+      {tip && mode !== 'pregnancy' ? (
         <Card className="mt-4 bg-amber-50 border-amber-100">
           <Text className="text-sm font-bold text-amber-800 mb-1">🌿 {t('home.tipTitle')}</Text>
           <Text className="text-base leading-6 text-stone-700">{tip}</Text>

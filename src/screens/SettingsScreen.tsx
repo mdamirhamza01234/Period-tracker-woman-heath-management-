@@ -100,7 +100,7 @@ export function SettingsScreen() {
   const version = Constants.expoConfig?.version ?? '1.0.0';
 
   return (
-    <Screen>
+    <Screen menu>
       <ScreenHeader title={t('settings.title')} />
 
       <Card className="mb-4">

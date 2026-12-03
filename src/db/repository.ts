@@ -109,3 +109,16 @@ export async function deleteAllData(): Promise<void> {
     await db.execAsync('DELETE FROM daily_logs; DELETE FROM settings;');
   });
 }
+
+// Small key/value helpers for the extra life-stage data (mode, pregnancy, strip tests, …).
+// They live in the same `settings` table under an "x:" prefix, which parseSettings ignores.
+export async function loadKV(key: string): Promise<string | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM settings WHERE key = ?', [`x:${key}`]);
+  return row?.value ?? null;
+}
+
+export async function saveKV(key: string, value: string): Promise<void> {
+  const db = await getDb();
+  await db.runAsync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [`x:${key}`, value]);
+}

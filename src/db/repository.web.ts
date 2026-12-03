@@ -91,4 +91,18 @@ export async function deleteLog(date: string): Promise<void> {
 export async function deleteAllData(): Promise<void> {
   window.localStorage.removeItem(LOGS_KEY);
   window.localStorage.removeItem(SETTINGS_KEY);
+  window.localStorage.removeItem('period-tracker:kv');
+}
+
+// Key/value helpers for the extra life-stage data (mode, pregnancy, strip tests, …).
+const KV_KEY = 'period-tracker:kv';
+
+export async function loadKV(key: string): Promise<string | null> {
+  return read<Record<string, string>>(KV_KEY, {})[key] ?? null;
+}
+
+export async function saveKV(key: string, value: string): Promise<void> {
+  const all = read<Record<string, string>>(KV_KEY, {});
+  all[key] = value;
+  write(KV_KEY, all);
 }

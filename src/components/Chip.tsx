@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, Text } from 'react-native';
+import { useMode } from '../context/ModeContext';
 
 interface ChipProps {
   label: string;
@@ -10,14 +11,14 @@ interface ChipProps {
 }
 
 export function Chip({ label, selected = false, onPress, emoji, className = '' }: ChipProps) {
+  const { theme } = useMode();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected }}
       onPress={onPress}
-      className={`flex-row items-center rounded-full px-4 py-2 border active:opacity-80 ${
-        selected ? 'bg-rose-500 border-rose-500' : 'bg-white border-rose-200'
-      } ${className}`}
+      style={selected ? { backgroundColor: theme.accent, borderColor: theme.accent } : { borderColor: theme.border }}
+      className={`flex-row items-center rounded-full px-4 py-2 border active:opacity-80 ${selected ? '' : 'bg-white'} ${className}`}
     >
       {emoji ? <Text className="mr-1.5">{emoji}</Text> : null}
       <Text className={`text-sm font-semibold ${selected ? 'text-white' : 'text-stone-700'}`}>{label}</Text>

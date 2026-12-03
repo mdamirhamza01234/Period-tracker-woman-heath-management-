@@ -59,7 +59,7 @@ export function CalendarScreen() {
   const isCurrentMonth = view.year === now.getFullYear() && view.month === now.getMonth();
 
   return (
-    <Screen>
+    <Screen menu>
       <ScreenHeader title={t('calendar.title')} />
       <Card className="p-3">
         <MonthHeader

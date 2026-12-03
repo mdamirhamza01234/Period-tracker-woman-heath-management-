@@ -115,3 +115,15 @@ These are estimates for awareness, **not medical advice and not contraception** 
 ## Ideas for next steps
 
 Local reminders ("period expected in 2 days", water), encrypted backup/restore file, dark theme, symptom trends chart, more regional languages (Gujarati, Kannada, Malayalam, Punjabi, Odia).
+
+
+## Hamburger menu (life-stage modes)
+
+The ☰ button at the top-left of every main screen opens a side drawer with five modes:
+**Track your period**, **Track ovulation**, **Track pregnancy**, **Track peri-menopause** and **Track cycle symptoms**.
+
+- Picking a mode saves it (`ModeContext`), re-colours the app (tab bar, buttons, background — see `src/constants/modes.ts`), puts a matching widget on the Home screen (`ModeHomeWidget`) and opens that mode's detail screen.
+- Screens live in `src/screens/menu/` and are served by one route, `app/menu/[mode].tsx` (`/menu/period`, `/menu/ovulation`, …).
+- Extra data (due date, ovulation test strips, hot flashes, symptoms) is kept on the phone by `ExtrasContext`; pure maths is in `src/utils/lifeStage.ts` (unit-tested).
+- The drawer is built with React Native's own `Animated`, so no extra native packages are needed.
+- Menu texts are in `src/localization/menuStrings.ts` (namespace `menu`): English and Hindi are complete; Bengali, Marathi, Tamil and Telugu show English there until translated (copy `menuHi`, translate, register in `localization/index.ts`).

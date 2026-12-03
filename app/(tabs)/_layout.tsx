@@ -3,7 +3,7 @@ import { Text } from 'react-native';
 import { Redirect, Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useSettings } from '../../src/context';
+import { useMode, useSettings } from '../../src/context';
 
 const icon = (emoji: string) =>
   function TabIcon({ focused }: { focused: boolean }) {
@@ -14,6 +14,7 @@ export default function TabsLayout() {
   const { t } = useTranslation();
   const { settings } = useSettings();
   const insets = useSafeAreaInsets();
+  const { theme } = useMode();
 
   if (!settings.onboarded) return <Redirect href="/onboarding" />;
 
@@ -21,17 +22,17 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#e11d48',
+        tabBarActiveTintColor: theme.accent,
         tabBarInactiveTintColor: '#a8a29e',
         tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
         tabBarStyle: {
           backgroundColor: '#ffffff',
-          borderTopColor: '#ffe4e6',
+          borderTopColor: theme.border,
           height: 60 + insets.bottom,
           paddingBottom: insets.bottom + 6,
           paddingTop: 6,
         },
-        sceneStyle: { backgroundColor: '#fff1f2' },
+        sceneStyle: { backgroundColor: theme.bg },
       }}
     >
       <Tabs.Screen name="index" options={{ title: t('tabs.home'), tabBarIcon: icon('🏠') }} />

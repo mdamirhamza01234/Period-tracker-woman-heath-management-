@@ -45,7 +45,7 @@ export function InsightsScreen() {
   const regularityLabel = t(`insights.${stats.regularity}`);
 
   return (
-    <Screen>
+    <Screen menu>
       <ScreenHeader title={t('insights.title')} />
 
       <Card>

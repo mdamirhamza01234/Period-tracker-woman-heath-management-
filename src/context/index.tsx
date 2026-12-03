@@ -1,18 +1,26 @@
 import React from 'react';
 import { CycleProvider } from './CycleContext';
+import { ExtrasProvider } from './ExtrasContext';
+import { ModeProvider } from './ModeContext';
 import { SecurityProvider } from './SecurityContext';
 import { SettingsProvider } from './SettingsContext';
 
 export { useCycle } from './CycleContext';
+export { useExtras } from './ExtrasContext';
+export { useMode } from './ModeContext';
 export { useSecurity } from './SecurityContext';
 export { useSettings } from './SettingsContext';
 
-/** Order matters: cycle data depends on settings. */
+/** Order matters: mode, extras and cycle data all depend on settings. */
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <SettingsProvider>
       <SecurityProvider>
-        <CycleProvider>{children}</CycleProvider>
+        <ModeProvider>
+          <ExtrasProvider>
+            <CycleProvider>{children}</CycleProvider>
+          </ExtrasProvider>
+        </ModeProvider>
       </SecurityProvider>
     </SettingsProvider>
   );
