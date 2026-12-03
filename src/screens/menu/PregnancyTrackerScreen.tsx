@@ -5,6 +5,7 @@
  */
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { FIRST_SIZE_WEEK, LAST_SIZE_WEEK, babySizeForWeek } from '../../constants/babySizes';
 import { Button } from '../../components/Button';
@@ -24,6 +25,7 @@ export function PregnancyTrackerScreen() {
   const { t } = useTranslation();
   const { t: tm, i18n } = useTranslation('menu');
   const { theme } = useMode();
+  const router = useRouter();
   const { short, long } = useDateFormat();
   const { today, periods } = useCycle();
   const { extras, setDueDate } = useExtras();
@@ -130,7 +132,7 @@ export function PregnancyTrackerScreen() {
             {size.emoji}
           </Text>
           <Text className="mt-2 px-4 text-center text-lg font-bold" style={{ color: theme.ink }}>
-            {tm('pregnancy.sizeIntro', { week, name: sizeName })}
+            {tm(week < 4 ? 'pregnancy.sizeIntroEarly' : 'pregnancy.sizeIntro', { week, name: sizeName })}
           </Text>
         </View>
         <View className="mt-3 flex-row items-center justify-between">
@@ -197,7 +199,8 @@ export function PregnancyTrackerScreen() {
         })}
       </Card>
 
-      <Button title={tm('pregnancy.change')} variant="secondary" className="mt-4" onPress={() => setEditing(true)} />
+      <Button title={`📖 ${tm('pregnancy.guideButton')}`} className="mt-4" onPress={() => router.push('/pregnancy-guide')} />
+      <Button title={tm('pregnancy.change')} variant="secondary" className="mt-2" onPress={() => setEditing(true)} />
       <Button title={tm('pregnancy.stop')} variant="ghost" className="mt-1" onPress={stop} />
       <Text className="mt-3 px-2 text-center text-xs leading-4 text-stone-400">{tm('pregnancy.disclaimer')}</Text>
     </Screen>

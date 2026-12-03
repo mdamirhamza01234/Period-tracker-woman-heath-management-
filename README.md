@@ -127,3 +127,10 @@ The ☰ button at the top-left of every main screen opens a side drawer with fiv
 - Extra data (due date, ovulation test strips, hot flashes, symptoms) is kept on the phone by `ExtrasContext`; pure maths is in `src/utils/lifeStage.ts` (unit-tested).
 - The drawer is built with React Native's own `Animated`, so no extra native packages are needed.
 - Menu texts are in `src/localization/menuStrings.ts` (namespace `menu`): English and Hindi are complete; Bengali, Marathi, Tamil and Telugu show English there until translated (copy `menuHi`, translate, register in `localization/index.ts`).
+
+### Pregnancy guide (weeks 1–40)
+
+`Track pregnancy` → **Week-by-week guide** opens `src/screens/pregnancy/`:
+- `pregnancyData.ts` — all 40 weeks, grouped into 9 months and 3 trimesters. Each week has `trimester`, `month`, `weekNumber`, `babySizeAlternative` (Indian fruit/vegetable/grain), `organDevelopment`, `phenomena` and `motherChanges`; every text is an `{ en, hi }` pair. To add a language, add its key to `Lang` / `LocalizedText` and to each entry.
+- `PregnancyGuideScreen.tsx` — trimester tabs → month accordions → week tabs → `WeekCard` (floating size icon + the three sections). It opens on your current week once a due date is set, and has its own English/हिन्दी toggle.
+- Months follow the standard clinical table (M1 weeks 1–4, M2 5–8, M3 9–13, M4 14–17, M5 18–22, M6 23–27, M7 28–31, M8 32–35, M9 36–40). The text is general information, not medical advice.

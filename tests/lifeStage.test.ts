@@ -44,8 +44,8 @@ test('trimester boundaries', () => {
 });
 
 test('baby size clamps to known weeks', () => {
-  assert.equal(babySizeForWeek(1).week, 4);
-  assert.equal(babySizeForWeek(20).en, 'banana');
+  assert.equal(babySizeForWeek(0).week, 1);
+  assert.equal(babySizeForWeek(20).en, 'Kela (banana)');
   assert.equal(babySizeForWeek(44).week, 40);
 });
 
