@@ -47,6 +47,19 @@ jobs:
       - name: Check signing was applied
         run: grep -q PT_KEYSTORE android/app/build.gradle
 
+      # Size: build only 64-bit ARM (all modern phones) instead of 4 CPU types, and shrink code + resources.
+      - name: Shrink APK size
+        run: |
+          sed -i '/^reactNativeArchitectures=/d' android/gradle.properties
+          {
+            echo ''
+            echo 'reactNativeArchitectures=arm64-v8a'
+            echo 'android.enableMinifyInReleaseBuilds=true'
+            echo 'android.enableShrinkResourcesInReleaseBuilds=true'
+            echo 'android.enablePngCrunchInReleaseBuilds=true'
+          } >> android/gradle.properties
+          tail -6 android/gradle.properties
+
       - name: Build release APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon
