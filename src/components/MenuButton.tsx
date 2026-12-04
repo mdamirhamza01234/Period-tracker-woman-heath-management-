@@ -28,7 +28,7 @@ export function MenuButton() {
 }
 
 /** Top row of every main screen: hamburger on the left, current mode on the right. */
-export function TopBar({ back = false }: { back?: boolean }) {
+export function TopBar({ back = false, badge }: { back?: boolean; badge?: { emoji: string; text: string } }) {
   const { t } = useTranslation();
   const { t: tm } = useTranslation('menu');
   const router = useRouter();
@@ -51,9 +51,9 @@ export function TopBar({ back = false }: { back?: boolean }) {
         <MenuButton />
       </View>
       <View className="flex-row items-center rounded-full px-4 py-2" style={{ backgroundColor: theme.soft }}>
-        <Text className="mr-1.5 text-base">{MODE_EMOJI[mode]}</Text>
+        <Text className="mr-1.5 text-base">{badge ? badge.emoji : MODE_EMOJI[mode]}</Text>
         <Text className="text-sm font-bold" style={{ color: theme.ink }}>
-          {tm(`modes.${mode}.short`)}
+          {badge ? badge.text : tm(`modes.${mode}.short`)}
         </Text>
       </View>
     </View>

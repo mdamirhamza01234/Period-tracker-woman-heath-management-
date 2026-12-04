@@ -39,6 +39,7 @@ function Gate() {
           <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
           <Stack.Screen name="log" options={{ presentation: 'modal' }} />
           <Stack.Screen name="menu/[mode]" />
+          <Stack.Screen name="menu/mtp" />
         </Stack>
       </View>
       {/* Hamburger menu — above the app, below the PIN lock screen. */}

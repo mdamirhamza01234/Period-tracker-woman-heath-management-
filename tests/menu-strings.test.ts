@@ -26,3 +26,18 @@ test('Hindi menu strings mirror English (keys, list lengths, placeholders)', () 
     }
   }
 });
+
+test('MTP page keeps its safety content in both languages', () => {
+  for (const m of [menuEn, menuHi]) {
+    assert.equal(m.mtp.steps.length, 5);
+    assert.ok(m.mtp.redFlags.length >= 8);
+    assert.ok(m.mtp.steps.every((s) => s.points.length >= 2));
+    assert.match(m.mtp.redFlagsAction, /112/);
+  }
+  assert.match(menuEn.mtp.warning, /NEVER/);
+  assert.match(menuEn.mtp.warning, /registered gynecologist/);
+  assert.match(menuHi.mtp.warning, /कभी न लें/);
+  // information only: no dosing language
+  const all = JSON.stringify(menuEn.mtp);
+  assert.ok(!/\b\d+\s?(mg|mcg|tablet|tablets)\b/i.test(all), 'MTP texts must not contain doses');
+});

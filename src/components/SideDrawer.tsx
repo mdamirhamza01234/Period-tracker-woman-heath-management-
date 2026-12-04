@@ -54,6 +54,12 @@ export function SideDrawer() {
     else router.push(MODE_ROUTE(id));
   };
 
+  const openMtp = () => {
+    closeDrawer();
+    if (pathname.startsWith('/menu/')) router.replace('/menu/mtp');
+    else router.push('/menu/mtp');
+  };
+
   const goHome = () => {
     closeDrawer();
     router.navigate('/');
@@ -125,10 +131,26 @@ export function SideDrawer() {
 
           <Text className="mt-1 px-1 text-xs leading-4 text-stone-500">{tm('drawerHint')}</Text>
 
+          {/* Information pages: they do not change the mode, theme or home screen. */}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ selected: pathname === '/menu/mtp' }}
+            accessibilityLabel={`${tm('mtpMenu.title')}. ${tm('mtpMenu.desc')}`}
+            onPress={openMtp}
+            className="mt-5 flex-row items-center rounded-2xl px-5 py-4 active:opacity-80"
+            style={{ backgroundColor: '#ede9fe', borderWidth: 2, borderColor: pathname === '/menu/mtp' ? '#7c6bb0' : 'transparent' }}
+          >
+            <Text className="mr-3 text-xl">💜</Text>
+            <View className="flex-1">
+              <Text className="text-base font-semibold text-stone-800">{tm('mtpMenu.title')}</Text>
+              <Text className="text-xs text-stone-600">{tm('mtpMenu.desc')}</Text>
+            </View>
+          </Pressable>
+
           <Pressable
             accessibilityRole="button"
             onPress={goHome}
-            className="mt-5 flex-row items-center rounded-2xl bg-white px-5 py-4 active:opacity-80"
+            className="mt-3 flex-row items-center rounded-2xl bg-white px-5 py-4 active:opacity-80"
           >
             <Text className="mr-3 text-xl">🏠</Text>
             <Text className="text-base font-semibold text-stone-700">{t('tabs.home')}</Text>
