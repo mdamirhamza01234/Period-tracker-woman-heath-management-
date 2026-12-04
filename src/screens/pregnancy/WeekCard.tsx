@@ -1,11 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import { AccessibilityInfo, Animated, Easing, Text, View } from 'react-native';
 import type { ModeTheme } from '../../constants/modes';
+import { BabyIllustration } from './BabyIllustration';
+import { babyMetricsForWeek, formatLength, formatWeight } from './babyMetrics';
+import { isMagnified } from './babySvg';
 import { GUIDE_TEXT } from './guideText';
 import { pick, type Lang, type PregnancyWeek } from './pregnancyData';
 
 /** Baby-size icon that gently floats up and down (static if the phone has "reduce motion" on). */
-function FloatingEmoji({ emoji }: { emoji: string }) {
+function FloatingEmoji({ emoji, fontSize = 84 }: { emoji: string; fontSize?: number }) {
   const y = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -30,7 +33,7 @@ function FloatingEmoji({ emoji }: { emoji: string }) {
   }, [y]);
 
   return (
-    <Animated.Text style={{ fontSize: 84, transform: [{ translateY: y }] }} accessibilityElementsHidden importantForAccessibility="no">
+    <Animated.Text style={{ fontSize, transform: [{ translateY: y }] }} accessibilityElementsHidden importantForAccessibility="no">
       {emoji}
     </Animated.Text>
   );
@@ -57,6 +60,7 @@ interface WeekCardProps {
 /** The detail card for one pregnancy week. */
 export function WeekCard({ week, lang, theme, isCurrent }: WeekCardProps) {
   const L = GUIDE_TEXT[lang];
+  const metrics = babyMetricsForWeek(week.weekNumber);
   return (
     <View className="rounded-3xl bg-white p-4" style={{ borderWidth: 1, borderColor: theme.border }}>
       <View className="flex-row items-center justify-between">
@@ -75,14 +79,31 @@ export function WeekCard({ week, lang, theme, isCurrent }: WeekCardProps) {
         </Text>
       ) : null}
 
-      <View className="mt-3 items-center rounded-2xl py-5" style={{ backgroundColor: theme.border }}>
-        <FloatingEmoji emoji={week.babySizeAlternative.emoji} />
-        <Text className="mt-2 px-4 text-center text-xs font-bold uppercase" style={{ color: theme.ink }}>
-          {L.babySize}
-        </Text>
-        <Text className="px-4 text-center text-lg font-bold" style={{ color: theme.ink }}>
-          {pick(week.babySizeAlternative, lang)}
-        </Text>
+      <View className="mt-3 items-center rounded-2xl py-4" style={{ backgroundColor: theme.border }}>
+        <BabyIllustration week={week.weekNumber} size={230} />
+        {isMagnified(week.weekNumber) ? <Text className="mt-1 px-4 text-center text-[11px] text-stone-500">🔍 {L.magnified}</Text> : null}
+
+        {metrics ? (
+          <View className="mt-3 flex-row" style={{ gap: 8 }}>
+            <View className="items-center rounded-2xl bg-white px-4 py-2" accessible accessibilityLabel={`${L.length}: ${formatLength(metrics.lengthCm, lang)}`}>
+              <Text className="text-[11px] font-semibold uppercase text-stone-500">📏 {L.length}</Text>
+              <Text className="text-base font-extrabold" style={{ color: theme.ink }}>≈ {formatLength(metrics.lengthCm, lang)}</Text>
+            </View>
+            <View className="items-center rounded-2xl bg-white px-4 py-2" accessible accessibilityLabel={`${L.weight}: ${formatWeight(metrics.weightG, lang)}`}>
+              <Text className="text-[11px] font-semibold uppercase text-stone-500">⚖️ {L.weight}</Text>
+              <Text className="text-base font-extrabold" style={{ color: theme.ink }}>≈ {formatWeight(metrics.weightG, lang)}</Text>
+            </View>
+          </View>
+        ) : null}
+
+        <View className="mt-3 flex-row items-center px-4" style={{ gap: 12 }}>
+          <FloatingEmoji emoji={week.babySizeAlternative.emoji} fontSize={44} />
+          <View className="flex-shrink">
+            <Text className="text-xs font-bold uppercase" style={{ color: theme.ink }}>{L.babySize}</Text>
+            <Text className="text-lg font-bold" style={{ color: theme.ink }}>{pick(week.babySizeAlternative, lang)}</Text>
+          </View>
+        </View>
+        {metrics ? <Text className="mt-2 px-5 text-center text-[11px] leading-4 text-stone-500">{L.aboutMetrics}</Text> : null}
       </View>
 
       <Section icon="🧬" title={L.organs} body={pick(week.organDevelopment, lang)} bg="#f5f5f4" ink={theme.ink} />

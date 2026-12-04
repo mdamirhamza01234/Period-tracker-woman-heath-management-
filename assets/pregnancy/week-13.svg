@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="512" height="512" role="img" aria-label="Baby illustration, week 13">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#fff7f8"/><stop offset="1" stop-color="#ffe4e6"/></radialGradient>
+    <radialGradient id="sac" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.7" stop-color="#ffe9d6"/><stop offset="1" stop-color="#ffd6c2"/></radialGradient>
+    <clipPath id="frame"><rect width="240" height="240" rx="36"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+  <rect width="240" height="240" fill="url(#bg)"/>
+  <circle cx="120" cy="120" r="102" fill="url(#sac)" stroke="#f9b7a4" stroke-width="3"/>
+  <circle cx="120" cy="120" r="94" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="3 6"/>
+  
+  <circle cx="190" cy="104" r="26" fill="#ec6b8e" opacity="0.38"/>
+  <path d="M170 110 C150 108 140 120 130 128" fill="none" stroke="#f08ca3" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+  <g transform="translate(122 122) rotate(0) scale(0.62) translate(-14 -8)">
+    <!-- far leg -->
+    <ellipse cx="50" cy="40" rx="19.29" ry="10.65" fill="#dc9a6c" transform="rotate(-38 50 40)"/>
+    <ellipse cx="22" cy="78" rx="9.65" ry="6.39" fill="#dc9a6c" transform="rotate(10 22 78)"/>
+    <!-- torso -->
+    <ellipse cx="22" cy="22" rx="32.06" ry="40.06" fill="#f0b48a" stroke="#dc9a6c" stroke-width="2" transform="rotate(24 22 22)"/>
+    <ellipse cx="34" cy="26" rx="16.03" ry="22.04" fill="#f7c9a6" opacity="0.55" transform="rotate(24 34 26)"/>
+    
+    <!-- near leg -->
+    <ellipse cx="56" cy="58" rx="21.29" ry="11.65" fill="#f0b48a" stroke="#dc9a6c" stroke-width="2" transform="rotate(-30 56 58)"/>
+    <ellipse cx="30" cy="86" rx="10.65" ry="6.95" fill="#f7c9a6" stroke="#dc9a6c" stroke-width="2" transform="rotate(8 30 86)"/>
+    
+    <!-- head -->
+    <circle cx="-26" cy="-38" r="36.97" fill="#f0b48a" stroke="#dc9a6c" stroke-width="2"/>
+    
+    <ellipse cx="2.83" cy="-36" rx="5.18" ry="8.13" fill="#dc9a6c"/>
+    <path d="M-48.92 -37.26 q6.65 7.39 13.31 0" fill="none" stroke="#9a5b3a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-62.23 -33.56 q-3.7 4.44 2.22 7.39" fill="none" stroke="#dc9a6c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-44.48 -18.78 q5.18 4.44 11.09 0.74" fill="none" stroke="#9a5b3a" stroke-width="2.2" stroke-linecap="round"/>
+    
+    <!-- arm and hand -->
+    <ellipse cx="-8" cy="4" rx="19.03" ry="8.52" fill="#f7c9a6" stroke="#dc9a6c" stroke-width="2" transform="rotate(-48 -8 4)"/>
+    <circle cx="-34" cy="-10" r="7.52" fill="#f7c9a6" stroke="#dc9a6c" stroke-width="2"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="512" height="512" role="img" aria-label="Baby illustration, week 1">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#fff7f8"/><stop offset="1" stop-color="#ffe4e6"/></radialGradient>
+    <radialGradient id="sac" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.7" stop-color="#ffe9d6"/><stop offset="1" stop-color="#ffd6c2"/></radialGradient>
+    <clipPath id="frame"><rect width="240" height="240" rx="36"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+  <rect width="240" height="240" fill="url(#bg)"/>
+  
+  
+  <path d="M120 66 C82 66 62 98 70 128 C76 150 96 166 120 170 C144 166 164 150 170 128 C178 98 158 66 120 66Z" fill="#fda4af" stroke="#f472b6" stroke-width="3"/>
+  <path d="M120 84 C96 84 84 104 90 126 C95 140 108 150 120 152 C132 150 145 140 150 126 C156 104 144 84 120 84Z" fill="#fff1f2"/>
+  <g fill="#e11d48" opacity="0.8"><circle cx="106" cy="112" r="4"/><circle cx="130" cy="106" r="3.5"/><circle cx="120" cy="130" r="4.5"/><circle cx="138" cy="132" r="3"/><circle cx="102" cy="136" r="3"/></g>
+  <path d="M120 66 C98 52 78 54 66 66" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M120 66 C142 52 162 54 174 66" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="58" cy="70" r="12" fill="#fed7aa" stroke="#fb923c" stroke-width="3"/>
+  <circle cx="182" cy="70" r="12" fill="#fed7aa" stroke="#fb923c" stroke-width="3"/>
+  <g fill="#e11d48"><path d="M112 176 q6 10 0 16 q-6 -6 0 -16Z"/><path d="M128 182 q6 10 0 16 q-6 -6 0 -16Z"/><path d="M120 196 q5 8 0 13 q-5 -5 0 -13Z"/></g>
+  </g>
+</svg>

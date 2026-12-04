@@ -43,3 +43,36 @@ test('sex-determination note is present (PCPNDT) and Indian size analogies are u
   assert.match(getWeek(20).babySizeAlternative.en, /kela/i);
   assert.match(getWeek(12).babySizeAlternative.en, /nimbu/i);
 });
+
+import { babyMetricsForWeek, formatLength, formatWeight } from '../src/screens/pregnancy/babyMetrics';
+import { babySvg } from '../src/screens/pregnancy/babySvg';
+
+test('every week has a valid, distinct SVG illustration', () => {
+  const seen = new Set<string>();
+  for (let w = 1; w <= 40; w++) {
+    const svg = babySvg(w, 200);
+    assert.match(svg, /^<svg [^>]*viewBox="0 0 240 240"/);
+    assert.ok(svg.trimEnd().endsWith('</svg>'));
+    assert.ok(!/NaN|undefined|Infinity/.test(svg), `week ${w} has a bad number`);
+    assert.equal((svg.match(/<g[ >]/g) ?? []).length, (svg.match(/<\/g>/g) ?? []).length, `week ${w} unbalanced <g>`);
+    seen.add(svg);
+  }
+  assert.equal(seen.size, 40);
+});
+
+test('baby metrics grow every week and format nicely', () => {
+  assert.equal(babyMetricsForWeek(2), null);
+  let prevLen = 0;
+  let prevWeight = 0;
+  for (let w = 4; w <= 40; w++) {
+    const m = babyMetricsForWeek(w)!;
+    assert.ok(m.lengthCm > prevLen, `length week ${w}`);
+    assert.ok((m.weightG ?? 0) >= prevWeight, `weight week ${w}`);
+    prevLen = m.lengthCm;
+    prevWeight = m.weightG ?? 0;
+  }
+  assert.equal(formatLength(0.3, 'en'), '3 mm');
+  assert.equal(formatLength(7.4, 'hi'), '7.4 सेमी');
+  assert.equal(formatWeight(null, 'en'), 'under 1 g');
+  assert.equal(formatWeight(3462, 'en'), '3.5 kg');
+});

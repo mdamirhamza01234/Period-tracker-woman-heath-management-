@@ -13,6 +13,7 @@ import { Card, ScreenHeader, SectionTitle } from '../../components/Card';
 import { Chip } from '../../components/Chip';
 import { DatePicker } from '../../components/DatePicker';
 import { Screen } from '../../components/Screen';
+import { BabyIllustration } from '../pregnancy/BabyIllustration';
 import { useCycle, useExtras, useMode } from '../../context';
 import { useDateFormat } from '../../localization/format';
 import { Alert } from '../../utils/dialog';
@@ -128,9 +129,7 @@ export function PregnancyTrackerScreen() {
       <Card className="mt-4">
         <SectionTitle>🍎 {tm('pregnancy.sizeTitle')}</SectionTitle>
         <View className="items-center rounded-2xl py-5" style={{ backgroundColor: theme.border }}>
-          <Text style={{ fontSize: 76 }} accessibilityElementsHidden importantForAccessibility="no">
-            {size.emoji}
-          </Text>
+          <BabyIllustration week={week} size={190} />
           <Text className="mt-2 px-4 text-center text-lg font-bold" style={{ color: theme.ink }}>
             {tm(week < 4 ? 'pregnancy.sizeIntroEarly' : 'pregnancy.sizeIntro', { week, name: sizeName })}
           </Text>

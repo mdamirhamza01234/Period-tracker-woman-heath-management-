@@ -19,6 +19,10 @@ export const GUIDE_TEXT: Record<Lang, {
   trimesterOf: (n: number) => string;
   disclaimer: string;
   back: string;
+  length: string;
+  weight: string;
+  aboutMetrics: string;
+  magnified: string;
 }> = {
   en: {
     title: 'Pregnancy guide',
@@ -39,6 +43,10 @@ export const GUIDE_TEXT: Record<Lang, {
     disclaimer:
       "General information based on standard antenatal guidelines. Every pregnancy is different, so always follow your doctor's advice.",
     back: 'Back',
+    length: 'Length',
+    weight: 'Weight',
+    aboutMetrics: 'Average size. Crown-to-rump up to week 19, crown-to-heel from week 20. Every baby is different.',
+    magnified: 'Drawing is enlarged so you can see it.',
   },
   hi: {
     title: 'प्रेगनेंसी गाइड',
@@ -59,5 +67,9 @@ export const GUIDE_TEXT: Record<Lang, {
     disclaimer:
       'यह सामान्य जानकारी मानक एंटीनेटल दिशानिर्देशों पर आधारित है। हर गर्भावस्था अलग होती है, इसलिए हमेशा अपने डॉक्टर की सलाह मानें।',
     back: 'वापस',
+    length: 'लंबाई',
+    weight: 'वज़न',
+    aboutMetrics: 'औसत आकार। हफ़्ता 19 तक सिर से कूल्हे तक, हफ़्ता 20 से सिर से एड़ी तक। हर बच्चा अलग होता है।',
+    magnified: 'चित्र को बड़ा करके दिखाया गया है ताकि साफ़ दिखे।',
   },
 };

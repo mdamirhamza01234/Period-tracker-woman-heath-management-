@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="512" height="512" role="img" aria-label="Baby illustration, week 2">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#fff7f8"/><stop offset="1" stop-color="#ffe4e6"/></radialGradient>
+    <radialGradient id="sac" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.7" stop-color="#ffe9d6"/><stop offset="1" stop-color="#ffd6c2"/></radialGradient>
+    <clipPath id="frame"><rect width="240" height="240" rx="36"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+  <rect width="240" height="240" fill="url(#bg)"/>
+  
+  
+  <circle cx="120" cy="120" r="78" fill="#fed7aa" stroke="#fb923c" stroke-width="4"/>
+  <circle cx="120" cy="120" r="62" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>
+  <circle cx="120" cy="120" r="22" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="120" cy="120" r="10" fill="#f59e0b" opacity="0.85"/>
+  <g stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><line x1="146" y1="120" x2="154" y2="120"/><line x1="142.52" y1="133" x2="149.44" y2="137"/><line x1="133" y1="142.52" x2="137" y2="149.44"/><line x1="120" y1="146" x2="120" y2="154"/><line x1="107" y1="142.52" x2="103" y2="149.44"/><line x1="97.48" y1="133" x2="90.56" y2="137"/><line x1="94" y1="120" x2="86" y2="120"/><line x1="97.48" y1="107" x2="90.56" y2="103"/><line x1="107" y1="97.48" x2="103" y2="90.56"/><line x1="120" y1="94" x2="120" y2="86"/><line x1="133" y1="97.48" x2="137" y2="90.56"/><line x1="142.52" y1="107" x2="149.44" y2="103"/></g>
+  <circle cx="86" cy="94" r="5" fill="#fff" opacity="0.8"/><circle cx="150" cy="148" r="4" fill="#fff" opacity="0.7"/>
+  </g>
+</svg>
